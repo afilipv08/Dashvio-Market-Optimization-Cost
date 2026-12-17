@@ -3,8 +3,8 @@
 import json, base64, pathlib, datetime
 R = pathlib.Path(__file__).resolve().parent.parent
 rd = lambda p: (R / p).read_text(encoding='utf-8')
-NAME, SHORT = 'Dashivo Market Cost', 'Market Cost'
-css = '\n'.join(rd(f'src/{f}') for f in ['fonts.css', 'dashivo/styles.css', 'dashivo/themes.css', 'dashivo/shell.css', 'app.css'])
+NAME, SHORT = 'Market Cost', 'Market Cost'
+css = '\n'.join(rd(f'src/{f}') for f in ['fonts.css', 'dashivo/styles.css', 'dashivo/themes.css', 'dashivo/shell.css', 'app.css', 'dashivo/standard.css'])
 js = '\n'.join(rd(f'src/js/{f}') for f in sorted(p.name for p in (R / 'src/js').glob('*.js')))
 png = lambda f: 'data:image/png;base64,' + base64.b64encode((R / 'src/dashivo/assets' / f).read_bytes()).decode()
 dj = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
@@ -13,7 +13,7 @@ html = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{NAME}</title><meta name="theme-color" content="#c8000a">
 <meta name="description" content="Scanează bonurile fiscale, compară prețurile între magazine și optimizează costul coșului de cumpărături.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiNjODAwMGEiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOCAxMmgyOHY0MGwtNS00LTQuNSA0LTQuNTAwLTQtNC41MDAgNC00LjUwMC00LTUgNHoiLz48cGF0aCBkPSJNMjUgMjRoMTRNMjUgMzRoMTQiLz48L2c+PC9zdmc+"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{SHORT}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>{css}</style></head><body>

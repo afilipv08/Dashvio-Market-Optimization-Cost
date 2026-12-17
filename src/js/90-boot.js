@@ -16,7 +16,7 @@ function buildShell() {
   ROUTES.forEach(([k, icn, lab]) => { if (k in NAV_GROUPS) nav.append(h('div', { class: 'nav-g' }, NAV_GROUPS[k])); nav.append(h('a', { href: '#/' + k, 'data-r': k, onclick: () => closeSide() }, ic(icn), h('span', {}, lab), h('span', { class: 'cnt' + (k === 'optim' ? ' hot' : ''), 'data-badge': k, style: { display: 'none' } }))); });
   side.replaceChildren(h('button', { class: 'ico-btn side-close', 'aria-label': 'Închide meniul', onclick: closeSide }, ic('x')),
     h('div', { class: 'brand' }, h('div', { class: 'brand-logo' }, h('img', { class: 'logo-red', src: window.__LOGO__, alt: 'Dashivo' }), h('img', { class: 'logo-white', src: window.__LOGO_W__, alt: 'Dashivo' })), h('div', { class: 'brand-app' }, 'MARKET COST')), nav,
-    h('div', { class: 'side-foot' }, 'DASHIVO', h('br'), 'MARKET COST · v1.0'));
+    h('div', { class: 'side-foot' }, 'DASHIVO', h('br'), 'MARKET COST · v1.1'));
   const pop = h('div', { class: 'pop', id: 'theme-pop' });
   const drawPop = () => pop.replaceChildren(h('div', { class: 'pop-t' }, 'Alege designul'), THEMES.map(t => h('button', { class: 'ti' + (S.theme === t.id ? ' on' : ''), onclick: () => { applyTheme(t.id); save({ noSync: true }); pop.classList.remove('on'); render(); } }, h('b', {}, t.name), h('small', {}, t.desc))));
   $('#top').replaceChildren(h('button', { class: 'ico-btn burger', 'aria-label': 'Meniu', onclick: toggleSide }, ic('menu')),
@@ -33,7 +33,7 @@ function closeSide() { $('#side').classList.remove('on'); $('#back').classList.r
 function toggleSide() { if (isMobile()) { $('#side').classList.toggle('on'); $('#back').classList.toggle('on', $('#side').classList.contains('on')); } else document.body.classList.toggle('side-hidden'); }
 function mount(res) {
   $('#view').replaceChildren(res.el); $('#ttl-h').textContent = res.title; $('#ttl-p').textContent = res.sub || '';
-  document.title = (res.title || 'Panou') + ' · Dashivo Market Cost'; updateBadges();
+  document.title = 'Market Cost'; updateBadges();
 }
 function render() {
   const { name, arg, q } = parseRoute(), sub = SUB_ROUTES[name], k = sub ? sub[0] : name;

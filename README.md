@@ -20,3 +20,7 @@ Totul stă local pe dispozitiv (localStorage + pozele în IndexedDB). Opțional:
 - Teste parser: `python3 tests/make_receipts.py /tmp/receipts && node tests/run.js /tmp/receipts && node tests/run.js tests/fixtures`
 - Surse: `src/js/` (00 nucleu · 05 catalog · 10 parser · 15 OCR/AI · 20 date · 25 analize · 30–60 pagini · 90 pornire), `src/app.css` peste sistemul `src/dashivo/`
 - Publicare: workflow-ul copiază `main` pe `gh-pages` la fiecare push (GitHub Pages)
+
+## v1.1 (2026-12-17)
+
+Standard vizual Dashivo: logo fin în meniu, meniu îngust, iconițe mici, fără texte tăiate, favicon propriu și doar numele aplicației în tab (`standard.css`).

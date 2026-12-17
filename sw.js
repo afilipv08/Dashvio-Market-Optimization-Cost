@@ -1,4 +1,4 @@
-const C='dashivo-cost-202612091347', CDN='dashivo-cost-cdn-v1';
+const C='dashivo-cost-202612171248', CDN='dashivo-cost-cdn-v1';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==CDN&&x!=='share-inbox').map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
